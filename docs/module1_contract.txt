@@ -1,0 +1,57 @@
+MODULE 1 CONTRACT - Input and Data Processing
+Project: P13 Wireless Sensor Network Health Monitor
+Files: input.c, input.h (shared types in common.h)
+
+1. PURPOSE
+Read the input CSV file, check every record and store the valid
+records in an array. Covers requirements R1 and R2.
+
+2. FUNCTION
+int read_records(const char *path, NodeRecord recs[], int *count);
+
+3. INPUT
+- path:  path of the CSV file (argv[1] in main).
+- recs:  array of NodeRecord with room for MAX_RECORDS (1000) records.
+- count: pointer to an int. The function sets it to 0 at the start.
+- File format: line 1 is the header and is skipped. Each next line has
+  exactly 6 fields: round,node,battery_V,rssi_dBm,sent,received
+
+4. OUTPUT
+- On success: recs[0..*count-1] hold the valid records in file order,
+  *count is the number of records, return value is 0.
+- Only the input fields are filled (round, node, battery_V, rssi_dBm,
+  sent, received). battery_pct, loss_pct and status are filled by
+  Module 2 and Module 3.
+
+5. VALID VALUES (R2)
+- round:     whole number, 1 or more, must not go back
+- node:      1 to 15 characters
+- battery_V: 2.50 to 4.30
+- rssi_dBm:  -120 to 0
+- sent:      whole number, 1 or more
+- received:  whole number, 0 to sent
+- Exactly 6 fields per line. Empty fields, extra fields, letters in
+  numbers and empty lines are invalid.
+- Range limits are checked with tolerance EPS = 0.0001.
+- More than 1000 records is also treated as an error.
+
+6. ERROR BEHAVIOUR
+- Invalid record: print to stderr exactly
+      ERROR: invalid record at line N
+  (N = line number in the file, header = line 1), stop at the FIRST
+  invalid record, return 1. The line is not skipped.
+- File cannot be opened: print "ERROR: cannot open input file" to
+  stderr, return 1.
+- Empty file (no header): print "ERROR: empty input file", return 1.
+- On error main returns a non-zero exit code and no output file is
+  written.
+
+7. RULES
+- No rounding and no calculation in this module.
+- main() is not in this module. test_input.c is only a test driver
+  and is not in the Makefile.
+- Helper functions (parse_int, parse_double, split_fields,
+  parse_record) are static and are not in input.h.
+
+8. TESTS
+See docs/module1_tests.txt.
