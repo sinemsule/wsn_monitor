@@ -1,5 +1,5 @@
 Wireless Sensor Network Health Monitor (P13)
-Group 13: Sinem Sule
+Group 13: Sinem Sule Güder
 
 Build:
     make clean
