@@ -1,0 +1,21 @@
+DEFECT LOG - P13 Wireless Sensor Network Health Monitor
+
+Type: ENV = tool/environment problem, DOC = test document problem, CODE = bug in .c/.h file
+
+No | Date       | Problem                                              | File / Place          | Fix                                                   | Found by   | Status
+---+------------+------------------------------------------------------+-----------------------+-------------------------------------------------------+------------+-------
+1  | Week 9     | ENV: Project folder was created in /home/ASUS        | wsn_monitor folder    | Moved the folder to Desktop with mv; opened it in     | sinemsule  | Closed
+   | 26.11.2026 | because the cd path had a placeholder user name      |                       | VS Code from the new path                             |            |
+2  | Week 9     | ENV: Bash commands (cat << EOF, echo $?) were run    | VS Code terminal      | Created the csv in VS Code; used $LASTEXITCODE in     | sinemsule  | Closed
+   | 26.11.2026 | in PowerShell and failed; invalid_records.csv was    | tests/invalid_records | PowerShell (bash commands only in MSYS2 terminal)     |            |
+   |            | not created                                          | .csv                  |                                                       |            |
+3  | Week 9     | ENV: test_input.exe printed "cannot open input file" | tests/invalid_records | Not a code bug. File was missing because of No. 2.    | sinemsule  | Closed
+   | 26.11.2026 | for invalid_records.csv                              | .csv                  | After creating the file the output was line 4, exit 1 |            |
+4  | Week 9     | ENV: Git default branch was master, GitHub push      | Git repository        | Renamed with git branch -m main                       | sinemsule  | Closed
+   | 26.11.2026 | command used main                                    |                       |                                                       |            |
+5  | Week 9     | ENV: Terminal did not accept the GitHub user name    | git push              | Postponed the push; later push worked and branch      | sinemsule  | Closed
+   | 26.11.2026 | at the first git push                                |                       | main was uploaded                                     |            |
+6  | Week 9     | DOC: Module 1 test table had only 9 rows and no      | docs/module1_tests.txt| Added rows for sample_input.csv, invalid_records.csv  | sinemsule  | Closed
+   | 26.11.2026 | Purpose column                                       |                       | and yok.csv; added Purpose column (12 rows)           |            |
+
+CODE defects found in Module 1 (input.c, input.h): none. 12 of 12 tests passed.
