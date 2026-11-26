@@ -1,0 +1,19 @@
+MODULE 1 TESTS - Input and Data Processing
+Expected results were written before running the tests.
+Command: .\test_input.exe tests\<file>   (exit code: echo $LASTEXITCODE)
+
+No | File                 | Purpose                          | Expected                                 | Actual                                   | Result
+1  | sample_input.csv     | Normal file, 20 records          | count=20, exit 0                         | count=20, exit 0                         | PASS
+2  | invalid_records.csv  | received (12) > sent (10)        | ERROR: invalid record at line 4, exit 1  | ERROR: invalid record at line 4, exit 1  | PASS
+3  | yok.csv (not exist)  | File cannot be opened            | ERROR: cannot open input file, exit 1    | ERROR: cannot open input file, exit 1    | PASS
+4  | m1_missing_value.csv | Empty battery_V field            | ERROR: invalid record at line 3, exit 1  | ERROR: invalid record at line 3, exit 1  | PASS
+5  | m1_battery_high.csv  | battery 4.31 V (max 4.30)        | ERROR: invalid record at line 3, exit 1  | ERROR: invalid record at line 3, exit 1  | PASS
+6  | m1_rssi_high.csv     | RSSI 5 dBm (max 0)               | ERROR: invalid record at line 3, exit 1  | ERROR: invalid record at line 3, exit 1  | PASS
+7  | m1_sent_zero.csv     | sent = 0 (min 1)                 | ERROR: invalid record at line 3, exit 1  | ERROR: invalid record at line 3, exit 1  | PASS
+8  | m1_round_back.csv    | Round goes 2 -> 1                | ERROR: invalid record at line 4, exit 1  | ERROR: invalid record at line 4, exit 1  | PASS
+9  | m1_empty_node.csv    | Empty node name                  | ERROR: invalid record at line 3, exit 1  | ERROR: invalid record at line 3, exit 1  | PASS
+10 | m1_long_node.csv     | Node name 16 chars (max 15)      | ERROR: invalid record at line 3, exit 1  | ERROR: invalid record at line 3, exit 1  | PASS
+11 | m1_extra_field.csv   | 7 fields instead of 6            | ERROR: invalid record at line 3, exit 1  | ERROR: invalid record at line 3, exit 1  | PASS
+12 | m1_valid_limits.csv  | Values exactly on the limits     | count=6, exit 0 (no error)               | count=6, exit 0                          | PASS
+
+Result: 12 of 12 tests passed. No defects found in Module 1 this week.
