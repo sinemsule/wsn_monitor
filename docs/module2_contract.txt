@@ -1,0 +1,27 @@
+MODULE 2 CONTRACT - Engineering Analysis
+Files: analysis.c, analysis.h. Covers R3, R4 and the calculations of R7.
+
+FUNCTIONS
+double battery_percent(double battery_V)
+    Input: battery voltage in V. Output: (V - 3.00) / 1.20 x 100,
+    limited to 0..100.
+double loss_percent(int sent, int received)
+    Input: sent >= 1, 0 <= received <= sent (Module 1 guarantees this).
+    Output: (sent - received) / sent x 100.
+void analyse_records(NodeRecord recs[], int count)
+    Fills battery_pct and loss_pct of recs[0..count-1].
+double overall_loss_percent(const NodeRecord recs[], int count)
+    Output: total lost / total sent x 100. Returns 0.0 if nothing was sent.
+int worst_record_index(const NodeRecord recs[], int count)
+    Output: index of the highest loss_pct, the FIRST one if equal.
+    Returns -1 if count is 0. Needs loss_pct already filled.
+
+RULES
+- No rounding in this module. Rounding is done only when printing (Module 4).
+- No input checking: Module 1 already rejected invalid records.
+- No printing and no file access in this module.
+- Equal loss values: a later record must be higher than the current worst
+  by more than EPS (0.0001) to replace it, so the first one stays.
+- The module does not set status. That is Module 3.
+
+TESTS: see docs/module2_tests.txt

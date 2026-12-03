@@ -1,0 +1,49 @@
+HAND CALCULATIONS - Module 2
+Battery % = (battery_V - 3.00) / (4.20 - 3.00) x 100, limited to 0..100
+Loss %    = (sent - received) / sent x 100
+
+A) Single examples
+4.10 V : (4.10 - 3.00) / 1.20 x 100 = 1.10 / 1.20 x 100 = 91.67 %
+3.36 V : 0.36 / 1.20 x 100 = 30.00 %  (exactly on the WEAK limit)
+3.12 V : 0.12 / 1.20 x 100 = 10.00 %  (exactly on the CRITICAL limit)
+3.08 V : 0.08 / 1.20 x 100 = 6.67 %
+4.30 V : 1.30 / 1.20 x 100 = 108.33 -> limited to 100.00 %
+2.50 V : -0.50 / 1.20 x 100 = -41.67 -> limited to 0.00 %
+100 sent, 98 received : 2 / 100 x 100 = 2.00 %
+10 sent, 8 received   : 2 / 10 x 100  = 20.00 %
+10 sent, 5 received   : 5 / 10 x 100  = 50.00 %
+
+B) sample_input.csv (sent = 100 in every record)
+Round Node  V     Battery %  Lost  Loss %
+1     N1    4.10  91.67      2     2.00
+1     N2    4.05  87.50      3     3.00
+1     N3    3.95  79.17      5     5.00
+1     N4    3.90  75.00      8     8.00
+2     N1    4.05  87.50      1     1.00
+2     N2    3.98  81.67      4     4.00
+2     N3    3.85  70.83      10    10.00
+2     N4    3.70  58.33      15    15.00
+3     N1    4.00  83.33      3     3.00
+3     N2    3.90  75.00      5     5.00
+3     N3    3.72  60.00      18    18.00
+3     N4    3.45  37.50      24    24.00
+4     N1    3.96  80.00      2     2.00
+4     N2    3.82  68.33      6     6.00
+4     N3    3.55  45.83      22    22.00
+4     N4    3.25  20.83      40    40.00
+5     N1    3.92  76.67      4     4.00
+5     N2    3.74  61.67      7     7.00
+5     N3    3.40  33.33      30    30.00
+5     N4    3.08  6.67       55    55.00
+
+C) Overall packet loss (R7)
+Lost packets: 2+3+5+8 + 1+4+10+15 + 3+5+18+24 + 2+6+22+40 + 4+7+30+55 = 264
+Sent packets: 20 records x 100 = 2000
+Overall loss = 264 / 2000 x 100 = 13.20 %
+
+D) Worst record (R7)
+Highest loss % = 55.00 % -> node N4 in round 5 (only one record has 55).
+
+E) Why total lost / total sent and not the average of loss %
+Example: A sent 10 received 5 (50 %), B sent 100 received 100 (0 %).
+Average of the two percentages = 25 %. Correct overall loss = 5 / 110 x 100 = 4.55 %.
